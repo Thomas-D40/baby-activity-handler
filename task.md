@@ -18,14 +18,18 @@ Create a system to track baby activities using natural language (voice/chat) via
     - [x] Initialize Git Repository
     - [x] Create Monorepo Structure (`backend`, `frontend`, `mcp-server`)
 - [ ] **Core API (Python/FastAPI)**
-    - [ ] Setup virtual environment & install dependencies
-    - [ ] Design Database Schema (Babies, Activities)
-    - [ ] Implement CRUD Endpoints
+    - [x] Setup virtual environment & install dependencies
+    - [x] Design Database Schema (Babies, Activities)
+    - [x] Implement CRUD Endpoints
 - [ ] **MCP Server (Python)**
-    - [ ] Setup MCP SDK
-    - [ ] Create Tools for Agent (Get Baby, Add Activity)
-- [ ] **Frontend (Next.js)**
-    - [ ] Initialize Next.js project
-    - [ ] Create Chat Interface
-    - [ ] Implement Voice-to-Text (Web Speech API or Whisper)
+    - [x] Setup MCP SDK
+    - [x] Create Tools for Agent (Get Baby, Add Activity)
+- [ ] **Agent Service (Python/FastAPI)**
+    - [ ] Create `agent-service` directory
+    - [ ] Setup virtual environment & requirements
+    - [ ] Implement Chat Endpoint with OpenAI
+    - [ ] Implement Tools (calls to Core Backend)
+- [ ] **Frontend Refactor**
+    - [ ] Update ChatInterface to use Agent Service
+    - [ ] Remove Next.js API route
 
