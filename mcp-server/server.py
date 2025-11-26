@@ -1,9 +1,12 @@
 from mcp.server.fastmcp import FastMCP
 import httpx
-import os
 
 # Initialize FastMCP server
-mcp = FastMCP("Baby Activity Tracker")
+# Port 8001 is used to avoid conflicts:
+# - Backend API: 8000
+# - MCP Server: 8001 (this server)
+# - Agent Service: 8002
+mcp = FastMCP("Baby Activity Tracker", port=8001)
 
 API_URL = "http://localhost:8000"
 
@@ -60,4 +63,7 @@ async def add_activity(baby_name: str, activity_type: str, details: str = "") ->
             return f"Error adding activity: {str(e)}"
 
 if __name__ == "__main__":
-    mcp.run()
+    # Run with SSE transport on port 8001
+    # This allows HTTP-based communication which is easier to debug than stdio
+    # The agent-service will connect to http://localhost:8001/sse
+    mcp.run(transport="sse")

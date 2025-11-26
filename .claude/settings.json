@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(find:*)",
+      "Python(import:*)",
+      "Python(run:*)",
+      "Edit",
+      "Bash(ls:*)",
+      "Bash(cd:*)",
+      "Bash(git:*)"
+    ]
+  }
+}
